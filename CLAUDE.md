@@ -1,6 +1,6 @@
-# CLAUDE.md: markupme-qa
+# markupme-qa
 
-SDODS (BDD) end-to-end tests for MarkupMe (app: `YarlisAISolutions/markupme`; work tracked in YCadence project MKP). One project: `projects/markupme`. This repo is public. `README.md` has what is covered and how to run it locally.
+SDODS (BDD) end-to-end tests for MarkupMe (app: `YarlisAISolutions/markupme`; work tracked in YCadence project MKP). One project: `projects/markupme` (`features/`, `pages/`, `steps/`, `envs/local.yaml`). This repo is public. `README.md` has what is covered and how to run it locally. Toolchain: Bun 1.4.0 (`packageManager`), Node.js 24.22.1 or later (`engines`), `@sdods/cli` 0.16.0, Playwright.
 
 ## Tools
 
@@ -9,14 +9,17 @@ SDODS (BDD) end-to-end tests for MarkupMe (app: `YarlisAISolutions/markupme`; wo
 
 ## Commands
 
+The suites run against MarkupMe at `http://127.0.0.1:4321`: in a markupme checkout, build it and run `node packages/cli/dist/bin.js serve examples --port 4321` first (README, "Run locally").
+
 ```bash
-bun run lint                                          # before every PR
-bun run test:api
-bun run test:ui
+bun run lint                                          # sdods lint --strict; before every PR
+bun run test:api                                      # whole api suite
+bun run test:ui                                       # @smoke ui scenarios on chromium
+bun run regression                                    # @regression on chromium
 node scripts/qa-gate.mjs --suite api --min-scenarios 15   # the gate
 ```
 
-`sdods run` exits 0 when nothing matches the selection, so always follow a run with `qa-gate.mjs`.
+`sdods run` exits 0 when nothing matches the selection, so always follow a run with `qa-gate.mjs`. CI (`.github/workflows/e2e.yml`, on pull requests, pushes to `main` and nightly) builds MarkupMe with `.github/actions/markupme-serve`, then job `e2e` runs the whole api suite (gate 15) and ui suite on chromium (gate 23), and `smoke (chromium|firefox|webkit)` runs the `@smoke` ui scenarios per engine (gate 15 each).
 
 ## Paired PRs
 
