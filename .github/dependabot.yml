@@ -23,6 +23,6 @@ updates:
     patterns: ['*']
     multi-ecosystem-group: dependencies
     ignore:
-      # Node 24.22.1 is the runtime pin (`engines`); @types/node follows the runtime, so its majors are taken by hand.
+      # @types/node majors are taken by hand: package.json pins the 22 line today while `engines` asks for Node 24.22.1.
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
