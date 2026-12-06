@@ -1,0 +1,28 @@
+# Dependabot: security fixes and monthly version bumps (fewer CI runs). Actions are pinned to
+# commit SHAs; Dependabot keeps the SHA and its `# vN` comment current.
+version: 2
+# Every version update below lands in ONE pull request a month (the `dependencies` group
+# spans all ecosystems), so CI runs once per repo instead of once per ecosystem and per
+# major. Security updates still open their own PRs as soon as an advisory lands.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore(deps)
+
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows only; a composite action is scanned only when its directory is listed.
+    directories: ["/", "/.github/actions/markupme-serve"]
+    patterns: ['*']
+    multi-ecosystem-group: dependencies
+
+  - package-ecosystem: bun
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: dependencies
+    ignore:
+      # Node 24.22.1 is the runtime pin (`engines`); @types/node follows the runtime, so its majors are taken by hand.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
