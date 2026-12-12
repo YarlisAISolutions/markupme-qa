@@ -16,10 +16,10 @@ bun run lint                                          # sdods lint --strict; bef
 bun run test:api                                      # whole api suite
 bun run test:ui                                       # @smoke ui scenarios on chromium
 bun run regression                                    # @regression on chromium
-node scripts/qa-gate.mjs --suite api --min-scenarios 15   # the gate
+npx sdods run -p markupme -e local -l api --min-scenarios 15 --fail-on-flaky   # the gate
 ```
 
-`sdods run` exits 0 when nothing matches the selection, so always follow a run with `qa-gate.mjs`. CI (`.github/workflows/e2e.yml`, on pull requests, pushes to `main` and nightly) builds MarkupMe with `.github/actions/markupme-serve`, then job `e2e` runs the whole api suite (gate 15) and ui suite on chromium (gate 23), and `smoke (chromium|firefox|webkit)` runs the `@smoke` ui scenarios per engine (gate 15 each).
+`sdods run` enforces no minimum on its own, so the gate is `--min-scenarios <n> --fail-on-flaky` on the run itself: it fails an empty or short run, a failure and a pass that needed a retry. CI (`.github/workflows/e2e.yml`, on pull requests, pushes to `main` and nightly) builds MarkupMe with `.github/actions/markupme-serve`, then job `e2e` runs the whole api suite (gate 15) and ui suite on chromium (gate 23), and `smoke (chromium|firefox|webkit)` runs the `@smoke` ui scenarios per engine (gate 15 each).
 
 ## Paired PRs
 

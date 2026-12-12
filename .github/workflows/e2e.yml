@@ -41,9 +41,9 @@ jobs:
       - run: bun install --frozen-lockfile && npx playwright install --with-deps chromium
       - run: npx sdods lint -p markupme --strict
       - name: api suite
-        run: npx sdods run -p markupme -e local -l api --workers 2 && node scripts/qa-gate.mjs --suite api --min-scenarios 15
+        run: npx sdods run -p markupme -e local -l api --workers 2 --min-scenarios 15 --fail-on-flaky
       - name: ui suite
-        run: npx sdods run -p markupme -e local -l ui -b chromium --workers 2 && node scripts/qa-gate.mjs --suite ui --min-scenarios 23
+        run: npx sdods run -p markupme -e local -l ui -b chromium --workers 2 --min-scenarios 23 --fail-on-flaky
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -68,9 +68,9 @@ jobs:
         with:
           ref: ${{ inputs.ref || vars.APP_REF || 'main' }}
       - run: bun install --frozen-lockfile && npx playwright install --with-deps "$BROWSER"
-      # qa-gate fails an empty or short run: `sdods run` exits 0 when no scenario matches.
+      # --min-scenarios fails an empty or short run; --fail-on-flaky fails a pass that needed a retry.
       - name: smoke suite
-        run: npx sdods run -p markupme -e local -t @smoke -l ui -b "$BROWSER" --workers 2 --retries 1 --no-notify && node scripts/qa-gate.mjs --suite "ui smoke ($BROWSER)" --min-scenarios 15
+        run: npx sdods run -p markupme -e local -t @smoke -l ui -b "$BROWSER" --workers 2 --retries 1 --no-notify --min-scenarios 15 --fail-on-flaky
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure() || cancelled()
         with:
