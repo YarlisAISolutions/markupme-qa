@@ -27,10 +27,10 @@ npx playwright install chromium
 bun run lint                 # sdods lint -p markupme --strict
 bun run test:api             # sdods run -p markupme -e local -l api
 bun run test:ui              # sdods run -p markupme -e local -l ui -b chromium -t @smoke
-node scripts/qa-gate.mjs --suite api --min-scenarios 15
+npx sdods run -p markupme -e local -l api --min-scenarios 15 --fail-on-flaky   # the gate
 ```
 
-`sdods run` exits 0 when no scenario matches the selection, so CI always follows a run with `scripts/qa-gate.mjs`, which fails an empty or short run.
+CI runs each suite with `--min-scenarios <n> --fail-on-flaky`, so an empty or short run, a failure or a pass that needed a retry turns the check red.
 
 ### Cross-browser smoke
 
@@ -38,8 +38,7 @@ CI also runs the `@smoke` UI scenarios on chromium, firefox and webkit, one job 
 
 ```bash
 npx playwright install firefox
-npx sdods run -p markupme -e local -t @smoke -l ui -b firefox --workers 2
-node scripts/qa-gate.mjs --suite "ui smoke (firefox)" --min-scenarios 15
+npx sdods run -p markupme -e local -t @smoke -l ui -b firefox --workers 2 --min-scenarios 15 --fail-on-flaky
 ```
 
 ## Rules

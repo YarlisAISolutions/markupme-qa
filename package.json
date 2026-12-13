@@ -14,13 +14,12 @@
     "test:ui": "sdods run -p markupme -e local -l ui -b chromium -t @smoke",
     "smoke": "sdods run -p markupme -e local -b chromium -t @smoke",
     "regression": "sdods run -p markupme -e local -b chromium -t @regression",
-    "gate:api": "node scripts/qa-gate.mjs --suite api --min-scenarios 5",
     "doctor": "sdods doctor"
   },
   "dependencies": {
-    "@sdods/cli": "0.25.1",
-    "@sdods/core": "0.25.1",
-    "@sdods/contracts": "0.25.1",
+    "@sdods/cli": "0.26.0",
+    "@sdods/core": "0.26.0",
+    "@sdods/contracts": "0.26.0",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "playwright-bdd": "9.2.1"
